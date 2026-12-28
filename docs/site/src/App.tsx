@@ -4,7 +4,6 @@ import {
   CommandList,
   SiteHeader,
   SiteNav,
-  SkipLink,
   type CommandItem,
 } from '@filipgutica/react-ui/site';
 import { captures } from './captures';
@@ -132,7 +131,8 @@ const renderKey = ({ command }: CommandItem) =>
 export default function App() {
   return (
     <>
-      <SkipLink />
+      {/* A plain link, so the page also scrolls back to the start of the content. */}
+      <a className="fg-site-skip" href="#main">Skip to content</a>
       <div className="fg-site-docs">
         <SiteHeader project="devps" links={headerLinks} />
         <SiteNav label="On this page" groups={navigation} />
