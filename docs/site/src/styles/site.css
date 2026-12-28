@@ -1,24 +1,14 @@
-@layer base, components, utilities;
-
-@import 'tailwindcss/utilities.css' source(none);
-@import '@filipgutica/ui/theme.css';
-@import '@filipgutica/ui/components.css';
-@import '@filipgutica/ui/themes/graphite-indigo.css';
-@import '@filipgutica/ui/site.css';
+@import '@filipgutica/react-ui/tokens.css';
+@import '@filipgutica/design-system/fonts.css';
+@import '@filipgutica/react-ui/styles.css';
+@import '@filipgutica/react-ui/site.css';
 
 :root {
   --color-project: #b4440b;
   --color-project-dark: #f39a62;
 }
-:root.dark {
-  --color-project: #f39a62;
-  --color-project-dark: #f39a62;
-}
 
 /* The library owns the docs shell, hero, controls, and capture palette. */
-html {
-  scroll-behavior: smooth;
-}
 main > section,
 main > section > * {
   min-width: 0;
@@ -74,9 +64,4 @@ section > header p {
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-5);
   font-size: var(--text-sm);
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }

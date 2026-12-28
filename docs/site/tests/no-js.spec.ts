@@ -12,7 +12,7 @@ for (const width of [320, 390, 768, 801, 1280]) {
     const siteLinks = page.getByRole('navigation', { name: 'Site links' });
     if (width <= 640) await expect(siteLinks).toBeHidden();
     else await expect(siteLinks.getByRole('link')).toHaveText(['GitHub', 'Releases']);
-    // The appearance picker needs JavaScript and is not rendered without it.
+    // The appearance picker and Copy need JavaScript and stay hidden without it.
     await expect(page.getByRole('group', { name: 'Color theme' })).toHaveCount(0);
     await expect(page.locator('.fg-capture__expand')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -71,15 +71,15 @@ test('no-JavaScript readers follow the OS dark theme from the library palette', 
     )
     .not.toBe(lightBackground);
   await expect(page.locator('#install code')).toHaveText('brew install filipgutica/tap/devps');
-  const projectHue = () => page.locator('html').evaluate((element) =>
-    getComputedStyle(element).getPropertyValue('--color-project').trim(),
+  const accent = () => page.locator('html').evaluate((element) =>
+    getComputedStyle(element).getPropertyValue('--color-accent').trim(),
   );
-  expect(await projectHue()).toBe('#f39a62');
+  expect(await accent()).toBe('#f39a62');
   expect(await page.locator('html').evaluate((element) =>
     getComputedStyle(element).getPropertyValue('--color-project-dark').trim(),
   )).toBe('#f39a62');
   await page.emulateMedia({ colorScheme: 'light' });
-  await expect.poll(projectHue).toBe('#b4440b');
+  await expect.poll(accent).toBe('#b4440b');
   await expect
     .poll(() =>
       page.locator('body').evaluate((element) => getComputedStyle(element).backgroundColor),
